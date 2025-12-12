@@ -1,0 +1,192 @@
+<!DOCTYPE html> <!-- оголошує тип документа як HTML5 -->
+<html lang="uk"> <!-- початок сторінки, мова контенту — українська -->
+<head> <!-- секція з технічними даними сторінки -->
+  <meta charset="UTF-8"> <!-- кодування символів: підтримка українських літер -->
+  <title>Вхід / Реєстрація</title> <!-- заголовок сторінки у вкладці браузера -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- адаптивність: підлаштовує сторінку під мобільні екрани -->
+
+<style> /* блок стилів CSS */
+
+    /* Загальні стилі сторінки */
+    body {
+      margin: 0; /* прибирає зовнішні відступи сторінки */
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* задає сучасний шрифт без засічок */
+      height: 100vh; /* висота = 100% висоти вікна браузера */
+      background: url("логін.jpg") no-repeat center center fixed; /* фон-картинка, по центру, не повторюється, закріплена */
+      background-size: cover; /* масштабування фону так, щоб покривав весь екран */
+      display: flex; /* вмикає flexbox для вирівнювання елементів */
+      justify-content: center; /* центрує елементи по горизонталі */
+      align-items: center; /* центрує елементи по вертикалі */
+      color: #fff; /* білий колір тексту */
+    }
+
+    /* Блок форми (скляний ефект) */
+    .form-box {
+      background-color: rgba(255,255,255,0.1); /* напівпрозорий білий фон */
+      backdrop-filter: blur(10px); /* ефект розмиття позаду */
+      padding: 40px 30px; /* внутрішні відступи */
+      border-radius: 20px; /* закруглені кути */
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3); /* тінь навколо */
+      text-align: center; /* вирівнювання тексту по центру */
+      width: 100%; /* ширина на всю */
+      max-width: 400px; /* але не більше 400px */
+    }
+    
+    /* Заголовок */
+    h2 {
+      font-size: 2rem; /* великий розмір шрифту */
+      margin-bottom: 30px; /* відступ знизу */
+      text-shadow: 1px 1px 6px rgba(0,0,0,0.3); /* легка тінь для тексту */
+    }
+    
+    /* Поля вводу */
+    input {
+      display: block; /* кожне поле з нового рядка */
+      width: 100%; /* займає всю ширину контейнера */
+      padding: 12px; /* внутрішні відступи */
+      margin: 10px 0; /* відступи зверху і знизу */
+      border-radius: 10px; /* закруглені кути */
+      border: none; /* без рамки */
+      font-size: 1rem; /* стандартний розмір тексту */
+      background-color: rgba(255,255,255,0.2); /* напівпрозорий фон */
+      color: #fff; /* білий текст */
+      box-shadow: inset 0 0 6px rgba(0,0,0,0.2); /* внутрішня тінь */
+    }
+    
+    /* Колір підказки в інпуті */
+    input::placeholder {
+      color: #cceccc; /* світло-зелений текст підказки */
+    }
+    
+    /* Кнопки */
+    button {
+      width: 100%; /* на всю ширину */
+      padding: 12px; /* внутрішні відступи */
+      margin-top: 12px; /* відступ зверху */
+      border: none; /* без рамки */
+      border-radius: 10px; /* закруглені кути */
+      background: linear-gradient(to right, #2e7d32, #43a047); /* зелений градієнт */
+      color: #fff; /* білий текст */
+      font-size: 1.1rem; /* трохи більший текст */
+      font-weight: bold; /* жирний шрифт */
+      cursor: pointer; /* курсор у вигляді руки */
+      transition: 0.3s; /* плавна анімація */
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3); /* тінь */
+    }
+    
+    /* Анімація при наведенні */
+    button:hover {
+      background: linear-gradient(to right, #1b5e20, #388e3c); /* темніший зелений градієнт */
+      transform: scale(1.03); /* легке збільшення */
+    }
+    
+    /* Повідомлення (успіх/помилка) */
+    .msg {
+      margin-top: 20px; /* відступ зверху */
+      font-weight: bold; /* жирний текст */
+      font-size: 1rem; /* стандартний розмір */
+      padding: 10px; /* внутрішні відступи */
+      border-radius: 10px; /* закруглені кути */
+      background-color: rgba(255,255,255,0.15); /* напівпрозорий фон */
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2); /* легка тінь */
+    }
+    
+    .msg.success { color: #c8facc; } /* зелений текст для успіху */
+    .msg.error { color: #ffcccc; }   /* червоний текст для помилки */
+    
+    /* Адаптивність для мобільних */
+    @media (max-width: 480px) {
+      .form-box { padding: 30px 20px; } /* менші відступи */
+      h2 { font-size: 1.6rem; } /* менший заголовок */
+    }
+    
+  </style>
+</head>
+
+<body>
+
+  <!-- Контейнер форми входу/реєстрації -->
+  <div class="form-box">
+    <h2>👤 Вхід або Реєстрація</h2>
+
+    <!-- Поле логіну -->
+    <input type="text" id="username" placeholder="Ім’я користувача">
+
+    <!-- Поле паролю -->
+    <input type="password" id="password" placeholder="Пароль">
+
+    <!-- Кнопки дій -->
+    <button onclick="register()">Зареєструватися</button> <!-- викликає функцію register() -->
+    <button onclick="login()">Увійти</button> <!-- викликає функцію login() -->
+
+    <!-- Блок для повідомлень (успіх/помилка) -->
+    <div id="message" class="msg"></div>
+  </div>
+
+  <script>
+    /* Функція для показу повідомлення під формою */
+    function showMessage(text, type) {
+      const msg = document.getElementById('message'); // знаходимо блок повідомлень
+      msg.textContent = text;       // вставляємо текст
+      msg.className = 'msg ' + type; // додаємо клас (success або error)
+    }
+
+    /* Реєстрація нового користувача */
+    function register() {
+      const user = document.getElementById('username').value.trim(); // логін
+      const pass = document.getElementById('password').value.trim(); // пароль
+
+      // Перевірка: чи заповнені поля
+      if (!user || !pass) {
+        showMessage("⚠️ Заповни всі поля!", "error");
+        return;
+      }
+
+      // Перевірка: чи існує користувач у localStorage
+      if (localStorage.getItem("user_" + user)) {
+        showMessage("❌ Такий користувач вже існує!", "error");
+      } else {
+        // Зберігаємо пароль під ключем user_Ім’я
+        localStorage.setItem("user_" + user, pass);
+
+        // Записуємо, хто зараз увійшов
+        localStorage.setItem("loggedUser", user);
+
+        // Очищаємо прогрес уроків (щоб почати з нуля)
+        for (let key in localStorage) {
+          if (key.startsWith("lesson") || key.startsWith("level2_lesson")) {
+            localStorage.removeItem(key);
+          }
+        }
+
+        showMessage("✅ Реєстрація успішна! Тепер увійди.", "success");
+      }
+    }
+
+    /* Вхід користувача */
+    function login() {
+      const user = document.getElementById('username').value.trim(); // логін
+      const pass = document.getElementById('password').value.trim(); // пароль
+
+      // Отримуємо збережений пароль для цього користувача
+      const savedPass = localStorage.getItem("user_" + user);
+
+      // Якщо пароль співпав → успішний вхід
+      if (savedPass && savedPass === pass) {
+        localStorage.setItem("loggedUser", user); // записуємо активного користувача
+        showMessage("✅ Вхід успішний!", "success");
+
+        // Переходимо на сторінку меню через 1 секунду
+        setTimeout(() => {
+          window.location.href = "menu.html";
+        }, 1000);
+
+      } else {
+        // Якщо пароль неправильний → повідомлення про помилку
+        showMessage("❌ Невірний логін або пароль!", "error");
+      }
+    }
+  </script>
+
+</body>
+</html>
